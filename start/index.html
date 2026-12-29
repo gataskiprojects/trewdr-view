@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Trewdr: Старт</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>#wait{position:fixed;inset:0;display:grid;place-items:center;background:#111113;color:#f4f3f1;font:500 17px/26px Onest,system-ui,sans-serif;text-align:center;padding:24px}</style></head><body>
+<div id="wait" role="status">Загружаю</div>
+<script>
+(async()=>{const w=document.getElementById('wait'),k=location.hash.slice(1);
+if(!k){w.textContent='Нужна полная ссылка, вместе с частью после знака #';return}
+try{
+const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const get=async n=>{const r=await fetch('../d/'+n+'.bin',{cache:'no-cache'});if(!r.ok)throw Error('load');const b=await r.arrayBuffer(),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));return new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
+const run=t=>new Promise((ok,no)=>{const s=document.createElement('script'),u=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));s.src=u;s.onload=()=>{URL.revokeObjectURL(u);ok()};s.onerror=no;document.body.append(s)});
+const c=JSON.parse(await get('start'));
+const st=document.createElement('style');st.textContent=c.css;document.head.append(st);
+for(const t of c.js)await run(t);w.remove();
+}catch(e){w.textContent=e.message=='load'?'Не загрузилось. Обнови страницу':'Ссылка не подходит. Попроси новую'}})();
+</script></body></html>
