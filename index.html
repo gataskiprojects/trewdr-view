@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Trewdr</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<html lang="ru"><head><meta charset="utf-8"><title>Trewdr: Старт</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <style>#wait{position:fixed;inset:0;display:grid;place-items:center;background:#111113;color:#f4f3f1;font:500 17px/26px Onest,system-ui,sans-serif;text-align:center;padding:24px}</style></head><body>
-<nav id="top" aria-label="Разделы"></nav><div id="two"><section id="L" aria-label="Материал"></section><section id="R" aria-label="Задание"></section></div>
 <div id="wait" role="status">Загружаю</div>
 <script>
 (async()=>{const w=document.getElementById('wait'),k=location.hash.slice(1);
@@ -14,7 +13,7 @@ const get=async n=>{const r=await fetch('d/'+n+'.bin');if(!r.ok)throw Error('loa
 const run=t=>new Promise((ok,no)=>{const s=document.createElement('script'),u=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));s.src=u;s.onload=()=>{URL.revokeObjectURL(u);ok()};s.onerror=no;document.body.append(s)});
 const c=JSON.parse(await get('core'));
 const st=document.createElement('style');st.textContent=c.css;document.head.append(st);
-window.LOADPIC=async g=>run(await get(g));window.FVG_URL=URL.createObjectURL(new Blob([c.fvg],{type:'text/html'}));
+window.LOADMAP=async u=>run(await get(u.replace('/','-')));
 for(const t of c.js)await run(t);w.remove();
 }catch(e){w.textContent=e.message=='load'?'Не загрузилось. Обнови страницу':'Ссылка не подходит. Попроси новую'}})();
 </script></body></html>
